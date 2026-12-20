@@ -1,0 +1,62 @@
+name: Build production
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'dist/**'
+      - 'service-worker.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js for npm scripts
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Build Docker image
+        run: ./docker-compose/run-docker-compose.sh build app
+
+      - name: Run production build
+        run: npm run d4.webpack-build-production
+
+      - name: Update service worker
+        run: |
+          test -s dist/index.js
+          npm run update-service-worker.js
+
+      - name: Commit generated files to main
+        run: |
+          git add -A -- dist/ service-worker.js
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
+
+          git fetch --no-tags origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "::notice::main has advanced. Skipping this outdated build."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build production assets"
+          git push origin HEAD:refs/heads/main
