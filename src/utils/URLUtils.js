@@ -276,6 +276,9 @@ export default {
     else if (link.startsWith('https://www.myqnapcloud.com/smartshare/')) {
       return `https://blogger.googleusercontent.com/img/a/AVvXsEh7G9oRs04QTU2WgQfFkZsfyre-wVEqw66Fu4gPrQXt8OWDsFduWOL8yD51XP2SeGfmuRcZsapuXg-qi39VkbCnCVVFYLYpGzSk9X9Jrv1SZAKDBRbxYAmM32XYx3lXmTk3Ul4sE2khAyKssqenFsmL5pFL1bHXPi_4iyllto31SK5sg3gVkk0`
     }
+    else if (link.startsWith('https://chatgpt.com/')) {
+      return `https://blogger.googleusercontent.com/img/a/AVvXsEjmQBVqhOhANZs-tOKjqZ04VF_BLvfanhpMuc897f6Evq8rC2WWKyKK91WfEudMzd95Vq4egohnhZqM17swx6BvwqJKJfsB7S3Lnf9qiOz2FK0OW79HzrzTwRpskB89-AVSmH8SZ9vxmrtogty7649u8jqTlPR8JeBRAt6nfrelpY60pN99rrc`
+    }
     // https://www.myqnapcloud.com/smartshare/72f773ikj1n32r78uv4uvb0b_7cf4g6ghlmmn2486qvw0542071fd0ghh
 
     // else if (link.startsWith('')) {
