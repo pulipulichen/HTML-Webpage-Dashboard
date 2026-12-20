@@ -1,12 +1,12 @@
 name: Build production
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - 'dist/**'
-      - 'service-worker.js'
+  # push:
+  #   branches:
+  #     - main
+  #   paths-ignore:
+  #     - 'dist/**'
+  #     - 'service-worker.js'
   workflow_dispatch:
 
 permissions:
